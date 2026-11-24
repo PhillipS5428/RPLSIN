@@ -118,4 +118,6 @@ async function loadProducts() {
 
 loadMore.addEventListener('click', loadProducts);
 document.querySelector('.close-dialog').addEventListener('click', () => dialog.close());
+document.querySelector('#open-account').addEventListener('click', () => document.querySelector('#account-dialog').showModal());
+document.querySelector('#open-cart').addEventListener('click', () => document.querySelector('#cart-dialog').showModal());
 loadProducts();

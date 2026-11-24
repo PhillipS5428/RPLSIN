@@ -20,4 +20,4 @@ Use Node.js 22.13 or later. Run `npm install`, copy `.env.example` to `.env`, an
 
 ## Scope
 
-This version is a browse-only catalog. It does not collect payment, place orders, or write data to Printify. Checkout, order submission, shipping, taxes, and Printify write operations require a future integration. The store owner must supply and review policies and contact information before launching a commercial site.
+This version is a browse-only catalog. The account and cart buttons display coming-soon messages; accounts, shopping carts, and checkout are not implemented. It does not collect payment, place orders, or write data to Printify. Checkout, order submission, shipping, taxes, and Printify write operations require a future integration. The store owner must supply and review policies and contact information before launching a commercial site.

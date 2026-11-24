@@ -9,14 +9,23 @@
     <script src="main.js" defer></script>
 </head>
 <body>
-    <div class="announcement">MADE FOR YOUR EVERYDAY <span aria-hidden="true">✳</span> THE RPLSIN COLLECTION</div>
+    <div class="announcement"></span> THE <span class="brand-inline" aria-label="RPLSIN">RPL<i aria-hidden="true"></i>SIN</span> CLOTHING COLLECTION</div>
     <header class="site-header">
-        <a class="wordmark" href="#top" aria-label="RPLSIN home">RPLSIN<span>.</span></a>
+        <a class="wordmark brand-lockup" href="#top" aria-label="RPLSIN home"><span>RPL</span><i aria-hidden="true"></i><span>SIN</span><b aria-hidden="true"></b></a>
         <nav aria-label="Main navigation">
             <a href="#collection">Collection</a>
             <a href="#about">The idea</a>
         </nav>
-        <a class="header-link" href="#collection">EXPLORE THE COLLECTION <span aria-hidden="true">↗</span></a>
+        <div class="header-actions">
+            <button class="header-action" id="open-account" type="button" aria-haspopup="dialog" aria-controls="account-dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></svg>
+                <span>Account</span>
+            </button>
+            <button class="header-action" id="open-cart" type="button" aria-haspopup="dialog" aria-controls="cart-dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 11h11l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
+                <span>Cart</span>
+            </button>
+        </div>
     </header>
 
     <main id="top">
@@ -29,24 +38,25 @@
                 <div class="hero-bottom"><span>THE EVERYDAY EDIT</span><span>01 / 01</span></div>
             </div>
             <div class="hero-art" aria-label="Illustration of an everyday T-shirt">
-                <div class="art-top"><span>THE EVERYDAY UNIFORM</span><span>RPLSIN / 001</span></div>
+                <div class="art-top"><span>THE EVERYDAY UNIFORM</span><span class="art-brand"><span>RPL</span><i aria-hidden="true"></i><span>SIN</span><em>/ 001</em></span></div>
                 <svg viewBox="0 0 480 530" role="img" aria-label="Line drawing of a T-shirt">
                     <path class="shirt-shadow" d="M153 82 75 119 35 196 108 229 125 196 125 457 355 457 355 196 372 229 445 196 405 119 327 82 295 69 Q281 103 240 103 Q199 103 185 69Z"/>
                     <path class="shirt-outline" d="M153 72 75 109 35 186 108 219 125 186 125 447 355 447 355 186 372 219 445 186 405 109 327 72 295 59 Q281 93 240 93 Q199 93 185 59Z"/>
                     <path class="shirt-detail" d="M185 59 Q197 112 240 112 Q283 112 295 59 M125 186 120 160 M355 186 360 160 M126 430 H354"/>
-                    <text x="240" y="270" text-anchor="middle">RPLSIN.</text>
+                    <text x="240" y="236" text-anchor="middle" class="shirt-brand">RPL</text>
+                    <line x1="217" y1="244" x2="263" y2="244" class="shirt-brand-rule"/>
+                    <text x="240" y="261" text-anchor="middle" class="shirt-brand">SIN</text>
+                    <text x="240" y="292" text-anchor="middle" class="shirt-period">.</text>
                 </svg>
                 <div class="art-bottom"><span>LESS, BUT BETTER.</span><span>DESIGNED FOR REPEAT WEAR ↗</span></div>
                 <span class="art-stamp" aria-hidden="true">THE<br>DAILY<br>ROTATION</span>
             </div>
         </section>
 
-        <div class="ticker" aria-hidden="true"><span>YOUR EVERYDAY, REIMAGINED</span><span>✳</span><span>KEEP IT SIMPLE</span><span>✳</span><span>MADE TO BE YOURS</span><span>✳</span><span>YOUR EVERYDAY, REIMAGINED</span></div>
-
         <section class="collection section-wrap" id="collection">
             <div class="section-heading">
                 <div><p class="eyebrow">01 / THE COLLECTION</p><h2>Find your<br><em>new favorite.</em></h2></div>
-                <div class="section-intro"><p>The pieces you'll reach for again and again. Take a look around.</p><span>THE RPLSIN EDIT <span aria-hidden="true">↘</span></span></div>
+                <div class="section-intro"><p>The pieces you'll reach for again and again. Take a look around.</p><span>THE <span class="brand-inline" aria-label="RPLSIN">RPL<i aria-hidden="true"></i>SIN</span> EDIT <span aria-hidden="true">↘</span></span></div>
             </div>
             <div class="collection-bar"><span>ALL PIECES</span><span id="product-count">THE COLLECTION</span></div>
             <p class="catalog-status" id="catalog-status" role="status" aria-live="polite">Loading the collection...</p>
@@ -55,18 +65,28 @@
         </section>
 
         <section class="about section-wrap" id="about">
-            <div><p class="eyebrow">02 / THE IDEA</p><h2>Less noise.<br><em>More you.</em></h2></div>
-            <div class="about-copy"><span class="asterisk" aria-hidden="true">✳</span><p>We believe getting dressed should feel easy. RPLSIN is about making space for the pieces that feel like you.</p><a href="#collection">BACK TO THE COLLECTION <span aria-hidden="true">↗</span></a></div>
+            <div><p class="eyebrow">02 / THE IDEA</p><h2>Read, pray, love others<br><em>over your sin.</em></h2></div>
+            <div class="about-copy"><span class="asterisk" aria-hidden="true">✳</span><p>How you dress changes how you feel and act. <span class="brand-inline brand-inline-body" aria-label="RPLSIN">RPL<i aria-hidden="true"></i>SIN</span> is about reminding you and the people you encounter to love people and repel sin.</p><p>A portion of every purchase is donated to the charity of your choice from our select list of Christian non-profits.</p><a href="#collection">BACK TO THE COLLECTION <span aria-hidden="true">↗</span></a></div>
         </section>
     </main>
     <footer class="site-footer">
-        <div class="footer-main"><div><a class="footer-logo" href="#top">RPLSIN<span>.</span></a><p>For wherever the day takes you.</p></div><a class="back-top" href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a></div>
-        <div class="footer-bottom"><span>© <span id="year"></span> RPLSIN</span><span>KEEP IT SIMPLE. HONOR JESUS.</span></div>
+        <div class="footer-main"><div><a class="footer-logo brand-lockup" href="#top" aria-label="RPLSIN home"><span>RPL</span><i aria-hidden="true"></i><span>SIN</span><b aria-hidden="true"></b></a><p>Read. Pray. Love. Over sin.</p></div><a class="back-top" href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a></div>
+        <div class="footer-bottom"><span>© <span id="year"></span> <span class="brand-inline brand-inline-footer" aria-label="RPLSIN">RPL<i aria-hidden="true"></i>SIN</span></span></div>
     </footer>
 
     <dialog id="product-dialog" aria-labelledby="dialog-title">
-        <div class="dialog-top"><span>THE RPLSIN EDIT</span><button class="close-dialog" type="button" aria-label="Close product details">×</button></div>
+        <div class="dialog-top"><span>THE <span class="brand-inline" aria-label="RPLSIN">RPL<i aria-hidden="true"></i>SIN</span> EDIT</span><button class="close-dialog" type="button" aria-label="Close product details">×</button></div>
         <div class="dialog-content"><div class="dialog-image" id="dialog-image"></div><div><p class="eyebrow">THE COLLECTION</p><h2 id="dialog-title"></h2><p class="dialog-price" id="dialog-price"></p><p id="dialog-description"></p><p class="variant-heading">AVAILABLE OPTIONS</p><ul id="dialog-variants"></ul><p class="dialog-note">Our online checkout is coming soon.</p></div></div>
+    </dialog>
+    <dialog class="feature-dialog" id="account-dialog" aria-labelledby="account-title" aria-describedby="account-message">
+        <div class="dialog-top"><span>ACCOUNT</span><form method="dialog"><button class="close-dialog" aria-label="Close account dialog">×</button></form></div>
+        <h2 id="account-title">Coming soon.</h2>
+        <p id="account-message">Customer accounts are not available yet.</p>
+    </dialog>
+    <dialog class="feature-dialog" id="cart-dialog" aria-labelledby="cart-title" aria-describedby="cart-message">
+        <div class="dialog-top"><span>SHOPPING CART</span><form method="dialog"><button class="close-dialog" aria-label="Close shopping cart dialog">×</button></form></div>
+        <h2 id="cart-title">Coming soon.</h2>
+        <p id="cart-message">Shopping cart and checkout are not available yet.</p>
     </dialog>
 </body>
 </html>
