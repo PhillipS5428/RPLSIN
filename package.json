@@ -1,0 +1,17 @@
+{
+  "name": "rplsin-storefront",
+  "version": "1.0.0",
+  "description": "A catalog-first clothing storefront powered by Printify",
+  "private": true,
+  "scripts": {
+    "start": "netlify dev",
+    "build": "node --check public/main.js && node --check netlify/functions/products.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^27.20.1"
+  }
+}
