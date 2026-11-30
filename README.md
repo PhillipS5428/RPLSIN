@@ -14,6 +14,8 @@ A catalog-first clothing website based on the static HTML/CSS/JavaScript Netlify
 
 Never put the token in frontend code or commit it to the repository. With missing credentials, the catalog shows an unavailable state rather than sample products.
 
+The home page spotlights the first product with an available enabled variant. The shop page loads every catalog page before filtering and sorting, so results cover the full collection. Size filters use Printify's size options and only match available enabled variants; price sorting uses each product's lowest available price. To include a product in the men's or women's filter, add a Printify product tag of `Men`, `Women`, or `Unisex` (unisex appears in both filters). Untagged products remain visible under Everyone.
+
 ## Development
 
 Use Node.js 22.13 or later. Run `npm install`, copy `.env.example` to `.env`, and set the Printify values locally. Run `npm start` to start Netlify Dev, which serves both the site and the `/api/products` function route. The site can be viewed without credentials, but the catalog will not load until they are configured. Never commit `.env`. Run `npm test` for the focused function tests and `npm run build` for syntax checks.

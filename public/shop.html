@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse the RPLSIN clothing collection.">
+    <title>Shop the collection — RPLSIN</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="catalog.js" defer></script>
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <div class="announcement">THE <span class="brand-inline" aria-label="RPLSIN">RPL<i aria-hidden="true"></i>SIN</span> CLOTHING COLLECTION</div>
+    <header class="site-header">
+        <a class="wordmark brand-lockup" href="index.html" aria-label="RPLSIN home"><span>RPL</span><i aria-hidden="true"></i><span>SIN</span><b aria-hidden="true"></b></a>
+        <nav aria-label="Main navigation">
+            <a href="index.html#collection">Collection</a>
+            <a href="shop.html" aria-current="page">Shop all</a>
+            <a href="index.html#about">The idea</a>
+        </nav>
+        <div class="header-actions">
+            <button class="header-action" id="open-account" type="button" aria-haspopup="dialog" aria-controls="account-dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></svg><span>Account</span>
+            </button>
+            <button class="header-action" id="open-cart" type="button" aria-haspopup="dialog" aria-controls="cart-dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 11h11l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg><span>Cart</span>
+            </button>
+        </div>
+    </header>
+    <main id="top">
+        <section class="collection shop-collection section-wrap">
+            <div class="section-heading">
+                <div><p class="eyebrow">THE EVERYDAY EDIT</p><h1>All the pieces.<br><em>All yours.</em></h1></div>
+                <div class="section-intro"><p>Find your next favorite. Explore the full collection, made for wherever life takes you.</p><span>THE <span class="brand-inline" aria-label="RPLSIN">RPL<i aria-hidden="true"></i>SIN</span> EDIT <span aria-hidden="true">↘</span></span></div>
+            </div>
+            <div class="collection-bar"><span>ALL PIECES</span><span id="product-count">THE COLLECTION</span></div>
+            <div class="catalog-filters" aria-label="Catalog filters">
+                <label>SIZE <select id="filter-size" disabled><option value="">All sizes</option></select></label>
+                <label>COLLECTION <select id="filter-category" disabled><option value="">Everyone</option><option value="men">Men</option><option value="women">Women</option></select></label>
+                <label>SORT BY <select id="sort-products" disabled><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option></select></label>
+            </div>
+            <p class="catalog-status" id="catalog-status" role="status" aria-live="polite">Loading the collection...</p>
+            <div class="product-grid" id="product-grid"></div>
+            <div class="load-more-wrap"><button class="button button-outline" id="retry-products" type="button" hidden>TRY AGAIN <span aria-hidden="true">↻</span></button></div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-main"><div><a class="footer-logo brand-lockup" href="index.html" aria-label="RPLSIN home"><span>RPL</span><i aria-hidden="true"></i><span>SIN</span><b aria-hidden="true"></b></a><p>Read. Pray. Love. Over sin.</p></div><a class="back-top" href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a></div>
+        <div class="footer-bottom"><span>© <span id="year"></span> <span class="brand-inline brand-inline-footer" aria-label="RPLSIN">RPL<i aria-hidden="true"></i>SIN</span></span></div>
+    </footer>
+    <dialog id="product-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-top"><span>THE <span class="brand-inline" aria-label="RPLSIN">RPL<i aria-hidden="true"></i>SIN</span> EDIT</span><button class="close-dialog" type="button" aria-label="Close product details">×</button></div>
+        <div class="dialog-content"><div class="dialog-image" id="dialog-image"></div><div><p class="eyebrow">THE COLLECTION</p><h2 id="dialog-title"></h2><p class="dialog-price" id="dialog-price"></p><p id="dialog-description"></p><p class="variant-heading">AVAILABLE OPTIONS</p><ul id="dialog-variants"></ul><p class="dialog-note">Our online checkout is coming soon.</p></div></div>
+    </dialog>
+    <dialog class="feature-dialog" id="account-dialog" aria-labelledby="account-title" aria-describedby="account-message">
+        <div class="dialog-top"><span>ACCOUNT</span><form method="dialog"><button class="close-dialog" aria-label="Close account dialog">×</button></form></div>
+        <h2 id="account-title">Coming soon.</h2><p id="account-message">Customer accounts are not available yet.</p>
+    </dialog>
+    <dialog class="feature-dialog" id="cart-dialog" aria-labelledby="cart-title" aria-describedby="cart-message">
+        <div class="dialog-top"><span>SHOPPING CART</span><form method="dialog"><button class="close-dialog" aria-label="Close shopping cart dialog">×</button></form></div>
+        <h2 id="cart-title">Coming soon.</h2><p id="cart-message">Shopping cart and checkout are not available yet.</p>
+    </dialog>
+</body>
+</html>

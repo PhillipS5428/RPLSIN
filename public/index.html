@@ -6,6 +6,7 @@
     <meta name="description" content="Explore the RPLSIN clothing collection.">
     <title>RPLSIN — Honor Jesus with your style</title>
     <link rel="stylesheet" href="style.css">
+    <script src="catalog.js" defer></script>
     <script src="main.js" defer></script>
 </head>
 <body>
@@ -14,6 +15,7 @@
         <a class="wordmark brand-lockup" href="#top" aria-label="RPLSIN home"><span>RPL</span><i aria-hidden="true"></i><span>SIN</span><b aria-hidden="true"></b></a>
         <nav aria-label="Main navigation">
             <a href="#collection">Collection</a>
+            <a href="shop.html">Shop all</a>
             <a href="#about">The idea</a>
         </nav>
         <div class="header-actions">
@@ -56,12 +58,13 @@
         <section class="collection section-wrap" id="collection">
             <div class="section-heading">
                 <div><p class="eyebrow">01 / THE COLLECTION</p><h2>Find your<br><em>new favorite.</em></h2></div>
-                <div class="section-intro"><p>The pieces you'll reach for again and again. Take a look around.</p><span>THE <span class="brand-inline" aria-label="RPLSIN">RPL<i aria-hidden="true"></i>SIN</span> EDIT <span aria-hidden="true">↘</span></span></div>
+                <div class="section-intro"><p>A piece to reach for again and again. Discover more in the shop.</p><span>THE <span class="brand-inline" aria-label="RPLSIN">RPL<i aria-hidden="true"></i>SIN</span> EDIT <span aria-hidden="true">↘</span></span></div>
             </div>
-            <div class="collection-bar"><span>ALL PIECES</span><span id="product-count">THE COLLECTION</span></div>
+            <div class="collection-bar"><span>THE SPOTLIGHT</span><span>THE COLLECTION</span></div>
             <p class="catalog-status" id="catalog-status" role="status" aria-live="polite">Loading the collection...</p>
-            <div class="product-grid" id="product-grid"></div>
-            <div class="load-more-wrap"><button class="button button-outline" id="load-more" type="button" hidden>SHOW MORE <span aria-hidden="true">↓</span></button></div>
+            <div class="product-grid spotlight-grid" id="product-grid"></div>
+            <div class="load-more-wrap"><button class="button button-outline" id="retry-products" type="button" hidden>TRY AGAIN <span aria-hidden="true">↻</span></button></div>
+            <div class="shop-link-wrap"><a class="button button-dark" href="shop.html">SHOP ALL PIECES <span aria-hidden="true">↗</span></a></div>
         </section>
 
         <section class="about section-wrap" id="about">

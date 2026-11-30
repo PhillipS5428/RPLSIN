@@ -1,17 +1,21 @@
 const grid = document.querySelector('#product-grid');
 const status = document.querySelector('#catalog-status');
-const loadMore = document.querySelector('#load-more');
+const retry = document.querySelector('#retry-products');
 const count = document.querySelector('#product-count');
 const dialog = document.querySelector('#product-dialog');
+const sizeFilter = document.querySelector('#filter-size');
+const categoryFilter = document.querySelector('#filter-category');
+const sortProducts = document.querySelector('#sort-products');
+const isShop = Boolean(sizeFilter);
 let nextPage = 1;
-let productCount = 0;
+const products = [];
 let currency = 'USD';
 
 document.querySelector('#year').textContent = new Date().getFullYear();
 
 function priceFor(variants) {
-    const prices = variants
-        .filter((variant) => variant.is_available !== false && Number.isInteger(variant.price) && variant.price >= 0)
+    const prices = availableVariants({ variants })
+        .filter((variant) => Number.isInteger(variant.price) && variant.price >= 0)
         .map((variant) => variant.price);
     if (!prices.length) return 'Unavailable';
     const price = new Intl.NumberFormat('en', { style: 'currency', currency }).format(Math.min(...prices) / 100);
@@ -52,7 +56,7 @@ function showProduct(product) {
     document.querySelector('#dialog-image').replaceChildren(...image.childNodes);
     const variants = document.querySelector('#dialog-variants');
     variants.replaceChildren();
-    const available = product.variants.filter((variant) => variant.is_available !== false);
+    const available = availableVariants(product);
     for (const variant of available) {
         const item = document.createElement('li');
         item.textContent = `${variant.title} — ${priceFor([variant])}`;
@@ -91,32 +95,70 @@ function addProduct(product) {
     grid.append(card);
 }
 
+function renderShop() {
+    const selected = selectProducts(products, {
+        size: sizeFilter.value,
+        category: categoryFilter.value,
+        sort: sortProducts.value
+    });
+    grid.replaceChildren();
+    selected.forEach(addProduct);
+    count.textContent = `${selected.length} ${selected.length === 1 ? 'PIECE' : 'PIECES'}`;
+    status.textContent = selected.length ? '' : (products.length
+        ? 'No pieces match these filters. Try another selection.'
+        : 'The collection is coming soon. Check back later.');
+}
+
+function finishShop() {
+    const sizes = [...new Set(products.flatMap((product) =>
+        availableVariants(product).map((variant) => variant.size).filter(Boolean)
+    ))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    for (const size of sizes) {
+        const option = document.createElement('option');
+        option.value = size;
+        option.textContent = size;
+        sizeFilter.append(option);
+    }
+    [sizeFilter, categoryFilter, sortProducts].forEach((control) => { control.disabled = false; });
+    renderShop();
+}
+
 async function loadProducts() {
-    loadMore.disabled = true;
+    retry.hidden = true;
+    retry.disabled = true;
     status.textContent = 'Loading the collection...';
     try {
-        const response = await fetch(`/api/products?page=${nextPage}`);
-        if (!response.ok) throw new Error('Products request failed');
-        const data = await response.json();
-        currency = data.currency;
-        data.products.forEach(addProduct);
-        productCount += data.products.length;
-        nextPage += 1;
-        count.textContent = `${productCount} ${productCount === 1 ? 'PIECE' : 'PIECES'}${data.hasMore ? ' + MORE' : ''}`;
-        status.textContent = productCount ? '' : (data.hasMore ? 'No pieces on this page. Explore more below.' : 'The collection is coming soon. Check back later.');
-        loadMore.hidden = !data.hasMore;
-        loadMore.firstChild.textContent = 'SHOW MORE ';
+        let hasMore;
+        do {
+            const response = await fetch(`/api/products?page=${nextPage}`);
+            if (!response.ok) throw new Error('Products request failed');
+            const data = await response.json();
+            currency = data.currency;
+            products.push(...data.products);
+            nextPage += 1;
+            hasMore = data.hasMore;
+            if (!isShop) {
+                const featured = data.products.find((product) => availableVariants(product).length);
+                if (featured) {
+                    addProduct(featured);
+                    status.textContent = '';
+                    return;
+                }
+            }
+        } while (hasMore);
+        if (isShop) finishShop();
+        else status.textContent = 'The collection is coming soon. Check back later.';
     } catch (error) {
         console.error('Could not load products:', error);
         status.textContent = 'The collection could not be loaded. Please try again.';
-        loadMore.hidden = false;
-        loadMore.firstChild.textContent = 'TRY AGAIN ';
+        retry.hidden = false;
     } finally {
-        loadMore.disabled = false;
+        retry.disabled = false;
     }
 }
 
-loadMore.addEventListener('click', loadProducts);
+retry.addEventListener('click', loadProducts);
+if (isShop) [sizeFilter, categoryFilter, sortProducts].forEach((control) => control.addEventListener('change', renderShop));
 document.querySelector('.close-dialog').addEventListener('click', () => dialog.close());
 document.querySelector('#open-account').addEventListener('click', () => document.querySelector('#account-dialog').showModal());
 document.querySelector('#open-cart').addEventListener('click', () => document.querySelector('#cart-dialog').showModal());

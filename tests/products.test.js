@@ -27,9 +27,9 @@ test('returns only public product information and tracks pagination', async () =
             json: async () => ({
                 last_page: 3,
                 data: [
-                    { id: 'public', title: 'Tee', visible: true, description: 'Hello', user_id: 42, images: [{ src: 'https://images.printify.com/a.png', is_default: true }], variants: [
-                        { title: 'Small', price: 2500, is_enabled: true, is_available: true, cost: 800 },
-                        { title: 'Large', price: 3000, is_enabled: false }
+                    { id: 'public', title: 'Tee', visible: true, description: 'Hello', user_id: 42, tags: ['Women', 'unisex', 'private-tag'], options: [{ type: 'size', values: [{ id: 1, title: 'S' }, { id: 2, title: 'L' }] }], images: [{ src: 'https://images.printify.com/a.png', is_default: true }], variants: [
+                        { title: 'Small', price: 2500, is_enabled: true, is_available: true, cost: 800, options: [1] },
+                        { title: 'Large', price: 3000, is_enabled: false, options: [2] }
                     ] },
                     { id: 'hidden', visible: false, variants: [] }
                 ]
@@ -42,12 +42,12 @@ test('returns only public product information and tracks pagination', async () =
         currency: 'USD',
         hasMore: true,
         products: [{
-            id: 'public', title: 'Tee', description: 'Hello',
+            id: 'public', title: 'Tee', description: 'Hello', categories: ['women', 'unisex'],
             images: [{ src: 'https://images.printify.com/a.png', is_default: true }],
-            variants: [{ title: 'Small', price: 2500, is_available: true }]
+            variants: [{ title: 'Small', price: 2500, is_available: true, size: 'S' }]
         }]
     });
-    assert.doesNotMatch(result.body, /test-secret|cost|user_id|hidden/);
+    assert.doesNotMatch(result.body, /test-secret|cost|user_id|hidden|private-tag/);
 });
 
 test('rejects invalid requests and missing configuration before calling Printify', async () => {

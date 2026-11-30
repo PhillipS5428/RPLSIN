@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "start": "netlify dev",
-    "build": "node --check public/main.js && node --check netlify/functions/products.js",
+    "build": "node --check public/catalog.js && node --check public/main.js && node --check netlify/functions/products.js",
     "test": "node --test"
   },
   "engines": {

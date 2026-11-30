@@ -37,15 +37,31 @@ exports.handler = async (event) => {
         if (!Array.isArray(data.data) || !Number.isInteger(data.last_page) || data.last_page < 1) {
             throw new Error('Invalid Printify products response.');
         }
-        const products = data.data.filter((product) => product.visible === true).map((product) => ({
-            id: product.id,
-            title: product.title,
-            description: product.description || '',
-            images: (product.images || []).map(({ src, is_default }) => ({ src, is_default })),
-            variants: (product.variants || [])
-                .filter((variant) => variant.is_enabled === true)
-                .map(({ title, price, is_available }) => ({ title, price, is_available }))
-        }));
+        const products = data.data.filter((product) => product.visible === true).map((product) => {
+            const sizeOption = (product.options || []).find((option) => option.type === 'size');
+            const sizeValues = new Map((sizeOption?.values || []).map(({ id, title }) => [id, title]));
+            const categories = [...new Set((product.tags || []).map((tag) => {
+                if (typeof tag !== 'string') return null;
+                const normalized = tag.trim().toLowerCase().replace(/['’\s-]/g, '');
+                if (['men', 'mens', 'male'].includes(normalized)) return 'men';
+                if (['women', 'womens', 'female'].includes(normalized)) return 'women';
+                if (normalized === 'unisex') return 'unisex';
+                return null;
+            }).filter(Boolean))];
+            return {
+                id: product.id,
+                title: product.title,
+                description: product.description || '',
+                categories,
+                images: (product.images || []).map(({ src, is_default }) => ({ src, is_default })),
+                variants: (product.variants || [])
+                    .filter((variant) => variant.is_enabled === true)
+                    .map(({ title, price, is_available, options }) => ({
+                        title, price, is_available,
+                        size: (options || []).map((id) => sizeValues.get(id)).find((value) => typeof value === 'string') || null
+                    }))
+            };
+        });
         return json(200, {
             products,
             currency,
