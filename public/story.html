@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Read the story behind RPLSIN.">
+    <title>Our Story — RPLSIN</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <div class="announcement">THE <span class="brand-inline" aria-label="RPLSIN">RPL<i aria-hidden="true"></i>SIN</span> CLOTHING COLLECTION</div>
+    <header class="site-header">
+        <a class="wordmark brand-lockup" href="index.html" aria-label="RPLSIN home"><span>RPL</span><i aria-hidden="true"></i><span>SIN</span><b aria-hidden="true"></b></a>
+        <nav aria-label="Main navigation">
+            <a href="index.html#collection">Collection</a>
+            <a href="shop.html">Shop all</a>
+            <a href="story.html" aria-current="page">Our Story</a>
+        </nav>
+        <div class="header-actions">
+            <button class="header-action" id="open-account" type="button" aria-haspopup="dialog" aria-controls="account-dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></svg><span>Account</span>
+            </button>
+            <button class="header-action" id="open-cart" type="button" aria-haspopup="dialog" aria-controls="cart-dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 11h11l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg><span>Cart</span>
+            </button>
+        </div>
+    </header>
+    <main id="top">
+        <section class="about story-about section-wrap">
+            <div><p class="eyebrow">OUR STORY</p><h1>Read, pray, love<br><em>over sin.</em></h1></div>
+            <div class="about-copy">
+                <p>How you dress changes how you feel and act. <span class="brand-inline brand-inline-body" aria-label="RPLSIN">RPL<i aria-hidden="true"></i>SIN</span> is about reminding you and the people you encounter to love people and repel sin.</p>
+                <p><span class="brand-inline brand-inline-body" aria-label="RPLSIN">RPL<i aria-hidden="true"></i>SIN</span> stands for Read, Pray, Love over sin. We wanted to create everyday essentials that carry a quiet, steady reminder of what matters most—not through loud graphics or extra noise, but through simple, well-made pieces designed to stay in your regular rotation.</p>
+                <p>What we put on each morning shapes how we move through the world. Whether you are grabbing coffee, heading to work, or spending time with friends and family, our hope is that these pieces point you back to grace, humility, and genuine care for the people around you.</p>
+                <p>Giving back is built into every piece we make. A portion of every purchase is donated to the charity of your choice from our select list of Christian non-profits, helping support communities and ministries doing meaningful work.</p>
+                <a href="index.html#collection">BACK TO THE COLLECTION <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-main"><div><a class="footer-logo brand-lockup" href="index.html" aria-label="RPLSIN home"><span>RPL</span><i aria-hidden="true"></i><span>SIN</span><b aria-hidden="true"></b></a><p>Read. Pray. Love. Over sin.</p></div><a class="back-top" href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a></div>
+        <div class="footer-bottom"><span>© <span id="year"></span> <span class="brand-inline brand-inline-footer" aria-label="RPLSIN">RPL<i aria-hidden="true"></i>SIN</span></span></div>
+    </footer>
+    <dialog class="feature-dialog" id="account-dialog" aria-labelledby="account-title" aria-describedby="account-message">
+        <div class="dialog-top"><span>ACCOUNT</span><form method="dialog"><button class="close-dialog" aria-label="Close account dialog">×</button></form></div>
+        <h2 id="account-title">Coming soon.</h2><p id="account-message">Customer accounts are not available yet.</p>
+    </dialog>
+    <dialog class="feature-dialog" id="cart-dialog" aria-labelledby="cart-title" aria-describedby="cart-message">
+        <div class="dialog-top"><span>SHOPPING CART</span><form method="dialog"><button class="close-dialog" aria-label="Close shopping cart dialog">×</button></form></div>
+        <h2 id="cart-title">Coming soon.</h2><p id="cart-message">Shopping cart and checkout are not available yet.</p>
+    </dialog>
+</body>
+</html>

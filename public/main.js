@@ -157,9 +157,9 @@ async function loadProducts() {
     }
 }
 
-retry.addEventListener('click', loadProducts);
+if (retry) retry.addEventListener('click', loadProducts);
 if (isShop) [sizeFilter, categoryFilter, sortProducts].forEach((control) => control.addEventListener('change', renderShop));
-document.querySelector('.close-dialog').addEventListener('click', () => dialog.close());
-document.querySelector('#open-account').addEventListener('click', () => document.querySelector('#account-dialog').showModal());
-document.querySelector('#open-cart').addEventListener('click', () => document.querySelector('#cart-dialog').showModal());
-loadProducts();
+if (dialog) document.querySelector('.close-dialog')?.addEventListener('click', () => dialog.close());
+document.querySelector('#open-account')?.addEventListener('click', () => document.querySelector('#account-dialog').showModal());
+document.querySelector('#open-cart')?.addEventListener('click', () => document.querySelector('#cart-dialog').showModal());
+if (grid) loadProducts();

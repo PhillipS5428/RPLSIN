@@ -37,7 +37,7 @@ nav a:hover, nav a[aria-current="page"], .about-copy a:hover { text-decoration: 
 h1, h2 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; letter-spacing: -.045em; }
 h1 { font-size: clamp(68px, 7.3vw, 112px); line-height: .96; margin: 52px 0 25px; }
 h1 em, h2 em { font-weight: 400; }
-.hero h1 em, .section-heading h2 em, .about h2 em { color: var(--blue-ink); }
+.hero h1 em, .section-heading h2 em, .about h1 em, .about h2 em { color: var(--blue-ink); }
 .hero-description { max-width: 325px; color: var(--muted); line-height: 1.8; font-size: 14px; margin: 0 0 32px; }
 .button { min-height: 54px; padding: 0 22px; display: inline-flex; gap: 40px; align-items: center; justify-content: space-between; font-size: 10px; font-weight: 700; letter-spacing: .1em; border: 1px solid var(--blue-ink); }
 .button-dark { background: var(--blue); color: var(--ink); }
@@ -67,7 +67,7 @@ h1 em, h2 em { font-weight: 400; }
 .section-wrap { padding-left: 5.2%; padding-right: 5.2%; }
 .collection { padding-top: 110px; padding-bottom: 105px; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 60px; }
-.section-heading h2, .about h2 { font-size: clamp(50px, 5.2vw, 76px); line-height: 1.02; margin: 24px 0 0; }
+.section-heading h2, .about h1, .about h2 { font-size: clamp(50px, 5.2vw, 76px); line-height: 1.02; margin: 24px 0 0; }
 .section-intro { width: 260px; }
 .section-intro p, .about-copy p { color: var(--muted); font-size: 14px; line-height: 1.8; }
 .section-intro span { display: block; margin-top: 25px; }.section-intro span span { display: inline; margin-left: 12px; }
@@ -97,7 +97,9 @@ h1 em, h2 em { font-weight: 400; }
 .product-meta { color: var(--blue-ink); font-size: 11px; margin: 6px 0 0; }
 .load-more-wrap { text-align: center; margin-top: 38px; }.load-more-wrap:has(button[hidden]) { display: none; }
 .about { border-top: 1px solid var(--ink); padding-top: 90px; padding-bottom: 100px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.story-about { border-top: 0; grid-template-columns: 1fr; justify-items: center; text-align: center; }
 .about-copy { max-width: 390px; justify-self: end; }
+.story-about .about-copy { max-width: 68ch; justify-self: center; }
 .asterisk { font-size: 48px; }.about-copy p { font-size: 18px; color: var(--ink); }.about-copy a { display: inline-block; margin-top: 20px; font-size: 10px; font-weight: 700; letter-spacing: .1em; }.about-copy a span { font-size: 16px; margin-left: 15px; }
 .site-footer { background: var(--ink); color: white; padding: 65px 5.2% 25px; }.footer-main { display: flex; justify-content: space-between; align-items: start; min-height: 150px; }.footer-logo { font-size: 44px; }.footer-main p { color: #aaa9a1; font-size: 12px; }.back-top span { font-size: 17px; margin-left: 15px; }.footer-bottom { border-top: 1px solid #6d6c67; padding-top: 22px; display: flex; justify-content: space-between; color: #aaa9a1; font-size: 9px; }
 dialog { width: min(840px, calc(100% - 32px)); max-height: 90vh; padding: 25px; border: 1px solid var(--ink); color: var(--ink); }dialog::backdrop { background: rgba(0,0,0,.5); }.dialog-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; }.close-dialog { background: none; border: 0; color: var(--blue-ink); font-size: 30px; line-height: 1; }.dialog-content { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }.dialog-image { aspect-ratio: 4 / 5; }.dialog-content h2 { font-size: 42px; margin: 20px 0 10px; }.dialog-price { font-weight: 700; }.dialog-content p:not(.eyebrow):not(.dialog-price):not(.variant-heading) { font-size: 13px; line-height: 1.7; color: var(--muted); white-space: pre-line; }.variant-heading { margin-top: 30px; }#dialog-variants { padding-left: 18px; font-size: 12px; line-height: 1.8; }.dialog-note { border-top: 1px solid var(--ink); padding-top: 18px; }
